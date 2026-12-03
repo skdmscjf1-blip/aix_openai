@@ -37,7 +37,7 @@ model = 'gpt-image-2'
 image_size = '1536x1024'
 EXPECTED_SIZE = (1536,1024) # 생성된 이미지 사이즈 확인
 image_quality = 'medium'    # 이미지 생성 품질
-base_image_path = OUTPUT_DIR/'image_science.png'    #이미지 저장경로 및 파일이름
+base_image_path = OUTPUT_DIR/'image_science1.png'    #이미지 저장경로 및 파일이름
 poster_prompt = '''
 중학교 봄 과학 축제 포스터에 사용할 글자가 없는 가로형 배경 일러스트.
 밝은 아이보리 배경, 파란 격자무늬 모서리, 망원경, 행성 모형,
