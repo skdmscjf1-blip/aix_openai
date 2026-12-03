@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script  src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script>
+        function Fbtn(){
+            alert('확인')
+            let input_data = $('#bfile').prop('files')[0];
+                // 파일 전송 객체 생성
+            let formData = new FormData();
+            formData.append('data', input_data);
+
+            $.ajax({
+                url : '/board/bopenAi/',
+                type : "POST",
+                headers : {'X-CSRFToken':'{{csrf_token}}'},
+                data : formData,
+                processData : false,
+                contentType : false,
+                dataType : "json",
+                success : function(data){
+                    console.log(data);
+                    $('#txt').text(data.result);
+
+                },
+                error: function(){
+                    alert('실패')
+                }
+
+
+            })//ajax
+        }//Fbtn()
+
+
+    </script>
+    <title>Document</title>
+</head>
+<body>
+    <h2>게시판</h2>
+        <div>
+            <input type="file" id="bfile" name="bfile">
+            <br>
+            <input type="button" onclick="Fbtn()" value="전송">
+        </div>
+    </form>
+    <div id="txt">dasdfsaddfsadfsdaf</div>
+</body>
+</html>
