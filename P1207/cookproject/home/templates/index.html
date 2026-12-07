@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>메인페이지 | MEAL FIT AI</title>
+        <link rel="stylesheet" href="{% static 'css/common.css' %}">
+        <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    </head>
+    <body>
+        <div class="shell">
+            <!-- 공통 헤더: 추후 base.html로 분리 가능 -->
+            <header class="header">
+                <a class="brand" href="/" >
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 25C1 25 3 10 14 12C15 1 33 1 34 12C46 10 48 25 36 25L35 40H13Z M13 31H35 M21 24V31 M28 24V31"/>
+                    </svg>
+                    <span><b>MEAL FIT AI</b><small>나홀로 요리 추천 서비스</small></span>
+                </a>
+                <!-- TODO: urls.py 작성 후 각 href를 Django url 태그로 변경 -->
+                <nav>
+                    <a class="active" href="/cook/recommend/">AI 요리추천</a>
+                    <a href="#">식재료 구매</a>
+                    <a href="#">밀키트 구매</a>
+                    <a href="#">일주일 식단</a>
+                    <a href="#">사용후기</a>
+                </nav>
+                <div class="account">
+                    <a href="#">로그인</a>
+                    <a class="btn olive" href="#">회원가입</a>
+                </div>
+            </header>
+            <main>
+                <!-- 01. 요리 추천 시작: href를 추천 페이지 URL과 연결 -->
+                <section class="hero">
+                    <div class="hero-copy">
+                        <p class="eyebrow">🌿 AI 요리추천 ──</p>
+                        <h1>오늘 뭐 먹지?<br><em>냉장고 사진 한 장</em>으로 해결!</h1>
+                        <p>냉장고 속 식재료를 AI가 분석해<br>지금 바로 만들 수 있는 맞춤 요리를 추천해드려요.</p>
+                        <a id="recommendStart" class="btn orange" href="/cook/aicook/">▣ 냉장고 사진으로 요리 추천받기 ›</a>
+                    </div>
+                    <img class="hero-food" src="{% static 'images/bibimbap.jpg' %}" alt="비빔밥">
+                </section>
+                <section class="services" aria-label="주요 서비스">
+                    <!-- 02. 식재료 구매: TODO 해당 페이지 URL 연결, 필요 시 DB 목록 출력 -->
+                    <a class="service" id="service2" href="#">
+                        <h2>♧ 식재료 구매<span>›</span></h2>
+                        <p>신선한 식재료를<br>간편하게 주문하고 받아보세요.</p>
+                        <img src="{% static 'images/vegetables.jpg' %}" alt="식재료 구매">
+                    </a>
+                    <!-- 03. 밀키트 구매: TODO 해당 페이지 URL 연결, 필요 시 DB 목록 출력 -->
+                    <a class="service" id="service3" href="#">
+                        <h2>♨ 밀키트 구매<span>›</span></h2>
+                        <p>손질된 재료로<br>더 쉽고 맛있게 요리하세요.</p>
+                        <img src="{% static 'images/mealkit.jpg' %}" alt="밀키트 구매">
+                    </a>
+                    <!-- 04. 일주일 식단: TODO 해당 페이지 URL 연결, 필요 시 DB 목록 출력 -->
+                    <a class="service" id="service4" href="#">
+                        <h2>▦ 일주일 식단<span>›</span></h2>
+                        <p>예산과 영양을 고려한<br>나만의 7일 식단을 받아보세요.</p>
+                        <img src="{% static 'images/mealprep.jpg' %}" alt="일주일 식단">
+                    </a>
+                    <!-- 05. 사용후기: TODO 해당 페이지 URL 연결, 필요 시 DB 목록 출력 -->
+                    <a class="service" id="service5" href="#">
+                        <h2>☆ 사용후기<span>›</span></h2>
+                        <p>실제 이용자들의<br>솔직한 후기를 확인해보세요.</p>
+                        <div class="review">
+                            <div>
+                                <strong>★★★★★</strong>
+                                <p>냉장고 재료로 맛있는 요리를 추천받아 정말 편해요!</p>
+                                <small>후기 예시</small>
+                            </div>
+                            <img src="{% static 'images/review.jpg' %}" alt="후기 이미지">
+                        </div>
+                    </a>
+                </section>
+            </main>
+        </div>
+        <!-- TODO: 필요한 jQuery 및 JavaScript 파일을 이 위치에서 연결하세요. -->
+    </body>
+</html>

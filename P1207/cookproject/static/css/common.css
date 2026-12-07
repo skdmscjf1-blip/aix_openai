@@ -1,0 +1,178 @@
+/* 공통 색상, 글꼴, 헤더 및 버튼 */
+
+:root {
+    --cream: #faf5ed;
+    --olive: #606c32;
+    --orange: #b64d1b;
+    --ink: #302e24;
+    --line: #ded6c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f4f1;
+    color: var(--ink);
+    font-family: "Noto Sans KR","Malgun Gothic",sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,input,select {
+    font: inherit;
+}
+
+button,a,label[for] {
+    cursor: pointer;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+    outline: 3px solid #b64d1b;
+    outline-offset: 3px;
+}
+
+.shell {
+    max-width: 1440px;
+    margin: 18px auto;
+    background: var(--cream);
+    border: 1px solid #e8e1d6;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #0000000b;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 4%;
+    border-bottom: 1px solid var(--line);
+    background: #fffaf3;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.brand svg {
+    color: var(--orange);
+}
+
+.brand b {
+    font-size: 23px;
+}
+
+.brand small {
+    display: block;
+    font-size: 12px;
+}
+
+.header nav {
+    display: flex;
+    gap: clamp(12px,2.4vw,36px);
+    align-items: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.header nav a.active {
+    color: var(--orange);
+    border-bottom: 3px solid var(--orange);
+    padding: 10px 0;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 40px;
+    padding: 11px 22px;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+}
+
+.olive {
+    background: var(--olive);
+}
+
+.orange {
+    background: var(--orange);
+}
+
+.btn:hover {
+    filter: brightness(.93);
+}
+
+h1,h2,h3,h4,p {
+    margin-top: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.upload:focus-within .drop {
+    outline: 2px solid var(--olive);
+}
+
+@media(max-width:1000px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .header nav {
+        order: 3;
+        width: 100%;
+        overflow: auto;
+        white-space: nowrap;
+    }
+
+    .shell {
+        margin: 8px;
+    }
+
+}
+
+@media(max-width:500px) {
+    .brand b {
+        font-size: 18px;
+    }
+
+    .account {
+        gap: 8px;
+    }
+
+    .account .btn {
+        padding: 8px 12px;
+    }
+
+}
