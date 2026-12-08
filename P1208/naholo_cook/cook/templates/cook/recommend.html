@@ -1,0 +1,122 @@
+{% extends 'cook/base.html' %}
+{% load humanize %}
+{% block title %}냉장고 재료로 찾기 | 나홀로쿡{% endblock %}
+{% comment %}
+  요리추천 페이지 (/recommend/)
+   왼쪽 : 사진 업로드 (POST) / 재료 직접 입력 (GET ?have=양파,당근)
+   오른쪽 : 인식된 재료 (눌러서 빼기 · 추가) → 추천 요리 2가지 → 부족 재료 담기 · 밀키트
+   추천 계산 : views.py 의 recommend_recipes
+{% endcomment %}
+{% block content %}
+<div class="wrap page">
+  <h1 class="page-title">냉장고 재료로 찾기</h1>
+  <p class="page-desc">냉장고 안 식재료 사진을 올리거나 가진 재료를 입력하면, 가장 잘 맞는 요리 두 가지를 보여 드립니다.</p>
+
+  <div class="rec-layout">
+    <aside class="rec-side">
+      <form class="box" action="{% url 'cook:recommend' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p class="box-title">사진으로 찾기</p>
+        <label class="drop drop-sm" id="drop">
+          <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" id="photoInput" hidden>
+          <span class="drop-empty">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            사진 선택<small>JPG, PNG, WEBP</small>
+          </span>
+          <img class="drop-preview" id="preview" alt="">
+        </label>
+        <button class="btn btn-main btn-block" id="uploadBtn" disabled>재료 분석하기</button>
+      </form>
+
+      <form class="box" action="{% url 'cook:recommend' %}" method="get">
+        <p class="box-title">재료 직접 입력</p>
+        <input class="inp" name="have" value="{{ have_text|default:'' }}" placeholder="양파, 계란, 두부">
+        <button class="btn btn-dark btn-block">찾기</button>
+        <p class="hint">쉼표나 띄어쓰기로 구분해 주세요.</p>
+      </form>
+    </aside>
+
+    <div class="rec-main">
+      {% if have %}
+      <div class="box found">
+        {% if photo %}<img src="{{ photo.image.url }}" class="found-img" alt="올린 사진">{% endif %}
+        <div class="found-body">
+          <p class="box-title">{% if photo %}사진에서 찾은 재료{% else %}입력한 재료{% endif %} {{ have|length }}개</p>
+          {% if note %}<p class="note {{ mode }}">{{ note }}</p>{% endif %}
+          <form id="haveForm" action="{% url 'cook:recommend' %}" method="get">
+            <input type="hidden" name="have" id="haveInput" value="{{ have_text }}">
+            {% if photo %}<input type="hidden" name="photo" value="{{ photo.pk }}">{% endif %}
+            <div class="tags" id="haveChips">
+              {% for h in have %}<button type="button" class="tag on" data-name="{{ h }}">{{ h }}<i>×</i></button>{% endfor %}
+            </div>
+            <details class="add-more">
+              <summary>재료 추가 · 수정</summary>
+              <div class="tags" id="addChips">
+                {% for w in words %}{% if w not in have %}<button type="button" class="tag" data-name="{{ w }}">{{ w }}</button>{% endif %}{% endfor %}
+              </div>
+            </details>
+            <button class="btn btn-line btn-sm">이 재료로 다시 찾기</button>
+          </form>
+        </div>
+      </div>
+
+      <h2 class="res-head">추천 요리</h2>
+      {% for s in results %}
+      <article class="res">
+        <a class="res-thumb thumb" href="{% url 'cook:recipe_detail' s.recipe.pk %}">{% include 'cook/_thumb.html' with obj=s.recipe %}</a>
+        <div class="res-body">
+          <div class="res-top">
+            <div>
+              <span class="res-no">추천 {{ forloop.counter }}</span>
+              <h3><a href="{% url 'cook:recipe_detail' s.recipe.pk %}">{{ s.recipe.name }}</a></h3>
+              <p class="res-sum">{{ s.recipe.summary }}</p>
+            </div>
+            <p class="res-rate">재료 일치 <b>{{ s.rate }}%</b></p>
+          </div>
+          <dl class="res-info">
+            <dt>조리 시간</dt><dd>{{ s.recipe.minutes }}분</dd>
+            <dt>칼로리</dt><dd>{{ s.recipe.kcal }}kcal (1인분)</dd>
+            <dt>있는 재료</dt><dd>{{ s.match|join:", " }}</dd>
+            <dt>필요한 재료</dt><dd{% if s.missing %} class="need"{% endif %}>{% if s.missing %}{{ s.missing|join:", " }}{% else %}없음 — 지금 바로 만들 수 있어요{% endif %}</dd>
+          </dl>
+          <div class="res-btns">
+            <a class="btn btn-dark btn-sm" href="{% url 'cook:recipe_detail' s.recipe.pk %}">만드는 법 보기</a>
+            {% if s.buyable %}
+            <form method="post" action="{% url 'cook:cart_add_missing' %}">{% csrf_token %}
+              {% for p in s.buyable %}<input type="hidden" name="product" value="{{ p.pk }}">{% endfor %}
+              <button class="btn btn-main btn-sm">필요한 재료 {{ s.buyable|length }}개 담기</button>
+            </form>
+            {% endif %}
+            {% if s.mealkit %}
+            <form method="post" action="{% url 'cook:cart_add' %}">{% csrf_token %}
+              <input type="hidden" name="product" value="{{ s.mealkit.pk }}">
+              <button class="btn btn-line btn-sm">밀키트 담기 ({{ s.mealkit.price|intcomma }}원)</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="box empty">맞는 요리를 찾지 못했습니다. 재료를 하나 더 추가해 보거나 <a href="{% url 'cook:mealkit' %}">밀키트</a>를 둘러보세요.</div>
+      {% endfor %}
+
+      {% else %}
+      <div class="box how">
+        <p class="box-title">추천 기준</p>
+        <ul>
+          <li>레시피의 주재료 가운데 가지고 있는 재료의 비율(일치율)이 높은 순서로 두 가지를 보여 줍니다.</li>
+          <li>일치율이 같으면 조리 시간이 짧은 요리가 먼저 나옵니다.</li>
+          <li>소금, 간장, 식용유 같은 기본 양념은 집에 있다고 보고 계산에서 뺍니다.</li>
+          <li>사진에서 잘못 인식된 재료는 눌러서 빼고, 빠진 재료는 추가할 수 있습니다.</li>
+        </ul>
+        <p class="ex">예시로 찾아보기
+          <a href="?have=애호박,두부,양파">애호박 · 두부 · 양파</a>
+          <a href="?have=계란,토마토,대파">계란 · 토마토 · 대파</a>
+          <a href="?have=김치,밥,계란">김치 · 밥 · 계란</a>
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
